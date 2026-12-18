@@ -5,10 +5,13 @@
 # GILDED GHOST: The Gilded Heist
 
 **3 museum floors · 9 guards (2+3+4) · 6 cameras (1+2+3) · laser tripwires ·
-silent takedowns · 12 optional gems · 7-state guard AI · S–D rank ·
-self-test 26/26.**
-Screenshot 1 is the whole pitch in one frame: a gold slash mid-takedown
-under the crown, a suspicious guard's cone sweeping past. Read every
+roll i-frames · grapple anchors · chain takedowns · smoke bombs ·
+decoy coins · 12 optional gems · 7-state guard AI · S–D rank ·
+self-test 41/41.**
+Screenshot 1 is the whole pitch in one frame: a chain-takedown ×3 gold
+rain under the crown, roll afterimages trailing in, a grapple line still
+singing to its anchor, a smoke cloud swallowing a vision cone, and a
+decoy coin glittering across the hall. Read every
 guard's mind at a glance — **?** suspicious, **…** investigating, **!**
 chase (screenshot 2) — slip through breathing lasers (screenshot 3), and
 finish on an S-rank GHOST results screen (screenshot 4). A complete
@@ -17,10 +20,15 @@ stealth loop in one offline HTML file.
 | Your choice | The museum answers |
 |---|---|
 | Sneak up behind a guard, press **E** | Silent takedown — he sleeps, nobody knows |
+| Chain another takedown within 4s | 🔥 Combo stacks — bigger slash, gold rain, +100 per link |
+| Press **SPACE** | Roll with i-frames — slip past guards, cones and lasers |
+| Press **F** near a gold ⚓ anchor | Grapple-zip across the hall (no anchor: short blink) |
 | Grab him from the front | Loud scuffle — nearby guards come running |
 | Cross a chandelier pool | Detection fills ~5× faster |
 | Hide in a ☾ shadow zone | Detection crawls; your ring turns teal |
-| Throw a coin | Every guard in earshot investigates the clink |
+| Throw a coin (click) | Every guard in earshot investigates the clink |
+| Throw a decoy coin (**R**) | Glitter lure — guards from across the hall converge |
+| Drop a smoke bomb (**Q**) | Vision cones can't see through the cloud — vanish mid-chase |
 | Trip a laser | Alarm — all guards converge on you |
 | Leave a body to be found | His colleague raises the alarm |
 
@@ -49,15 +57,32 @@ the EXIT door, and vanish. Get grabbed and the museum keeps its gold.
   turns teal when you're hidden.
 - **Noise matters.** Running near a guard raises suspicion; sneaking
   (SHIFT) is slower, silent, and harder to spot.
-- **Silent takedowns.** Creep behind a guard and press **E**: a gold
+- **Chain takedowns.** Creep behind a guard and press **E**: a gold
   crescent slash (sprite VFX rendered with the open-source
   [anormal-vfx-pix](https://github.com/AlanUncommon/anormal-vfx-pix),
-  embedded in the file) and he drops, sleeping. Grab him from the front
-  instead and it's a loud scuffle that pulls nearby guards in — and if a
-  colleague finds the body, the alarm goes up.
-- **Coin distractions.** Aim with the mouse, click to throw a coin — it arcs,
-  clinks, and every guard in earshot walks over to investigate while you
-  slip behind them.
+  embedded in the file) and he drops, sleeping. Drop another guard
+  within the 4-second combo window and the chain stacks — 🔥 ×2, ×3…
+  with a bigger slash, a shower of gold coins, screen shake, and +100
+  score per link; your best chain lands on the results screen. Grab a
+  guard from the front instead and it's a loud scuffle that pulls nearby
+  guards in — and if a colleague finds the body, the alarm goes up.
+- **Roll / dodge.** **SPACE** tucks you into a fast roll with brief
+  invulnerability (i-frames) and teal afterimages: vision cones can't
+  lock on, a guard's grab whiffs, and you can roll straight through a
+  laser tripwire. Short cooldown keeps it honest.
+- **Grapple anchors.** Gold ⚓ anchors glow on every floor. Press **F**
+  and you zip along a golden chain to the nearest anchor in line of
+  sight — over lasers, across lit halls, out of a chase. No anchor in
+  range? F becomes a short blink in your facing direction instead.
+- **Smoke bombs.** Press **Q** (2 per floor) and a cloud blooms around
+  you: guard and camera cones genuinely cannot see through it — the
+  sightline test fails inside the smoke — so you can break a chase or
+  cross a lit hall inside your own fog.
+- **Coin distractions & decoys.** Aim with the mouse, click to throw a
+  coin — it arcs, clinks, and every guard in earshot walks over to
+  investigate. Press **R** for the decoy coin: a bigger, glittering lure
+  that pulls guards from across the hall (350px earshot) into a gold
+  rain of false treasure while you slip behind them.
 - **Lasers breathe.** Tripwires cycle on/off; cross on the exhale or trigger
   an alarm that pulls every guard to your position.
 - **Guards think in states.** Patrol → stare (**?**) → investigate (**…**) →
@@ -77,24 +102,34 @@ never-seen heist down to D · LOUD TOURIST, scored on time, alarms, and loot.
 
 - **WASD / arrows** — move
 - **SHIFT** — sneak
-- **E** — takedown (silent from behind, loud grab from the front)
+- **SPACE** — roll / dodge (i-frames + afterimages)
+- **F** — grapple to a gold ⚓ anchor (or short blink)
+- **E** — takedown (silent from behind, loud grab from the front; chain within 4s for combo)
+- **Q** — smoke bomb (blocks vision cones, 2 per floor)
+- **R** — decoy coin (glitter lure, wide earshot)
 - **Mouse + click** — throw distraction coin
-- **R** — restart floor · **P** — pause · **M** — mute
+- **P** — pause · **M** — mute · **R** on the caught screen — retry floor
 
 ## Craft notes
 
-Everything is drawn in code on one canvas: marble checker floors, red
+Hand-painted sprites (hooded thief, flashlight guards, the crown, gems)
+are embedded in the file; everything else is drawn in code on one
+canvas: marble checker floors, red
 carpets with gold trim, paintings, plants, pedestals, sparkle loot, particle
 bursts, screen shake, alarm vignettes, and a tiny WebAudio synth for coin
 clinks, gem chimes, and alarms. The screenshot scenes are staged in-engine
-(`?shot=1..4`) so every image shows real gameplay states: the title over the
-crown atrium, a silent takedown frozen at the slash's peak frame under the crown, guard
-AI states labelled ? / … / !, the thief at the laser line under a red
-DANGER meter, and the S-rank GHOST results screen. A built-in self-test
-(`?selftest=1`) drives real keyboard input through movement, sneaking,
-detection, shadow hiding, coin distraction, silent and loud takedowns,
-laser alarms, catching, restarting, victory, level reachability, and
-60-second guard patrols — 26/26 checks pass.
+(`?shot=1..4`) so every image shows real gameplay states: a chain
+takedown ×3 frozen at the slash's peak frame under the crown with roll
+afterimages and a grapple line, guard AI states labelled ? / … / ! beside
+a decoy coin, the thief grappling over the laser line under a red
+DANGER meter, and the S-rank GHOST results screen with best chain combo.
+A built-in self-test (`?selftest=1`) drives real keyboard input through
+movement, sneaking, detection, shadow hiding, coin distraction, silent
+and loud takedowns, smoke-bomb vision blocking, roll i-frames and
+cooldown, grapple-to-anchor and blink fallback, chain-combo stacking and
+window expiry, decoy-coin luring, laser alarms, catching, restarting,
+victory, level reachability, and 60-second guard patrols — 41/41
+checks pass.
 
 
 ## Screenshots
