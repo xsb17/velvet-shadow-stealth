@@ -5,11 +5,24 @@
 # GILDED GHOST: The Gilded Heist
 
 **3 museum floors · 9 guards (2+3+4) · 6 cameras (1+2+3) · laser tripwires ·
-12 optional gems · 6-state guard AI · S–D rank · self-test 22/22.**
-Raycast vision cones you can read at a glance (screenshot 1), shadow zones
-that truly hide you (screenshots 1–2), coin distractions, breathing lasers
-around the crown (screenshot 3), and an S-rank GHOST results screen
-(screenshot 4) — a complete stealth loop in one offline HTML file.
+silent takedowns · 12 optional gems · 7-state guard AI · S–D rank ·
+self-test 26/26.**
+Screenshot 1 is the whole pitch in one frame: a gold slash mid-takedown
+under the crown, a suspicious guard's cone sweeping past. Read every
+guard's mind at a glance — **?** suspicious, **…** investigating, **!**
+chase (screenshot 2) — slip through breathing lasers (screenshot 3), and
+finish on an S-rank GHOST results screen (screenshot 4). A complete
+stealth loop in one offline HTML file.
+
+| Your choice | The museum answers |
+|---|---|
+| Sneak up behind a guard, press **E** | Silent takedown — he sleeps, nobody knows |
+| Grab him from the front | Loud scuffle — nearby guards come running |
+| Cross a chandelier pool | Detection fills ~5× faster |
+| Hide in a ☾ shadow zone | Detection crawls; your ring turns teal |
+| Throw a coin | Every guard in earshot investigates the clink |
+| Trip a laser | Alarm — all guards converge on you |
+| Leave a body to be found | His colleague raises the alarm |
 
 **One night. Three museum floors. One crown. Nobody sees you leave.**
 
@@ -36,14 +49,21 @@ the EXIT door, and vanish. Get grabbed and the museum keeps its gold.
   turns teal when you're hidden.
 - **Noise matters.** Running near a guard raises suspicion; sneaking
   (SHIFT) is slower, silent, and harder to spot.
+- **Silent takedowns.** Creep behind a guard and press **E**: a gold
+  crescent slash (sprite VFX rendered with the open-source
+  [anormal-vfx-pix](https://github.com/AlanUncommon/anormal-vfx-pix),
+  embedded in the file) and he drops, sleeping. Grab him from the front
+  instead and it's a loud scuffle that pulls nearby guards in — and if a
+  colleague finds the body, the alarm goes up.
 - **Coin distractions.** Aim with the mouse, click to throw a coin — it arcs,
   clinks, and every guard in earshot walks over to investigate while you
   slip behind them.
 - **Lasers breathe.** Tripwires cycle on/off; cross on the exhale or trigger
   an alarm that pulls every guard to your position.
-- **Guards think in states.** Patrol → stare → investigate → chase your last
-  known position → search → return. Break line of sight and you can lose
-  them; get touched and you're caught.
+- **Guards think in states.** Patrol → stare (**?**) → investigate (**…**) →
+  chase your last known position (**!**) → search → return → down. The icon
+  over each head and the suspicion arc tell you exactly what he knows.
+  Break line of sight and you can lose them; get touched and you're caught.
 
 ## Structure
 
@@ -57,6 +77,7 @@ never-seen heist down to D · LOUD TOURIST, scored on time, alarms, and loot.
 
 - **WASD / arrows** — move
 - **SHIFT** — sneak
+- **E** — takedown (silent from behind, loud grab from the front)
 - **Mouse + click** — throw distraction coin
 - **R** — restart floor · **P** — pause · **M** — mute
 
@@ -67,17 +88,18 @@ carpets with gold trim, paintings, plants, pedestals, sparkle loot, particle
 bursts, screen shake, alarm vignettes, and a tiny WebAudio synth for coin
 clinks, gem chimes, and alarms. The screenshot scenes are staged in-engine
 (`?shot=1..4`) so every image shows real gameplay states: the title over the
-crown atrium, a suspicious guard's cone sweeping past the relic, the thief
-frozen at the laser line under a red DANGER meter, and the S-rank GHOST
-results screen. A built-in self-test (`?selftest=1`) drives real keyboard
-input through movement, sneaking, detection, shadow hiding, coin
-distraction, laser alarms, catching, restarting, victory, level
-reachability, and 60-second guard patrols — 22/22 checks pass.
+crown atrium, a silent takedown frozen at the slash's peak frame under the crown, guard
+AI states labelled ? / … / !, the thief at the laser line under a red
+DANGER meter, and the S-rank GHOST results screen. A built-in self-test
+(`?selftest=1`) drives real keyboard input through movement, sneaking,
+detection, shadow hiding, coin distraction, silent and loud takedowns,
+laser alarms, catching, restarting, victory, level reachability, and
+60-second guard patrols — 26/26 checks pass.
 
 
 ## Screenshots
 
-![Ace: hide in shadow, dodge cones, steal the crown](screenshots/1-ace.jpg)
+![Silent takedown under the crown](screenshots/1-ace.jpg)
 
 ![Marble Gallery](screenshots/2-gallery.jpg)
 
