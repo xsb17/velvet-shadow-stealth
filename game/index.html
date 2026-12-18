@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VELVET SHADOW — The Gilded Heist</title>
+<title>GILDED GHOST — The Gilded Heist</title>
 <style>
   html,body{margin:0;padding:0;background:#05070d;height:100%;overflow:hidden}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
@@ -17,7 +17,7 @@
 <script>
 "use strict";
 /* ============================================================
-   VELVET SHADOW — The Gilded Heist
+   GILDED GHOST — The Gilded Heist
    A one-file stealth game. No assets, no network. Just shadows.
    WASD/arrows move · SHIFT sneak · MOUSE aim + CLICK throw coin
    R restart · P pause · M mute
@@ -404,13 +404,13 @@ function drawCone(x,y,face,range,fov,suspicion,isCam){
   const hot=suspicion>0.66, warm=suspicion>0.3;
   const col=hot?'255,60,70':warm?'255,150,50':'255,214,90';
   const grad=ctx.createRadialGradient(x,y,10,x,y,range);
-  grad.addColorStop(0,'rgba('+col+','+(isCam?0.30:0.34)+')');
-  grad.addColorStop(0.75,'rgba('+col+',0.16)');
+  grad.addColorStop(0,'rgba('+col+','+(isCam?0.42:0.50)+')');
+  grad.addColorStop(0.75,'rgba('+col+',0.28)');
   grad.addColorStop(1,'rgba('+col+',0.02)');
   ctx.beginPath();ctx.moveTo(x,y);
   for(const pt of pts)ctx.lineTo(pt[0],pt[1]);
   ctx.closePath();ctx.fillStyle=grad;ctx.fill();
-  ctx.strokeStyle='rgba('+col+',0.35)';ctx.lineWidth=1.2;ctx.stroke();
+  ctx.strokeStyle='rgba('+col+',0.65)';ctx.lineWidth=2;ctx.stroke();
 }
 function drawFloor(L){
   ctx.fillStyle='#0d1424';ctx.fillRect(0,HUD,W,H-HUD);
@@ -658,7 +658,8 @@ function drawPlayer(t){
   ctx.beginPath();ctx.arc(1.6,3.4,1.8,0,TAU);ctx.fill();
   ctx.restore();
   if(p.hasRelic)text('★',p.x+15,p.y-17+Math.sin(t*4)*2,16,'#ffd76a','center','900');
-  if(hidden)text('☾ HIDDEN',p.x,p.y-34,11,'rgba(140,255,225,.9)','center','800');
+  if(G.shotMode)text('▼ YOU — THE THIEF',p.x,p.y-52,16,'#5ff2d6','center','900');
+  if(hidden)text('☾ HIDDEN IN SHADOW',p.x,p.y-38,15,'rgba(140,255,225,.9)','center','800');
 }
 function drawCam(c,t){
   ctx.fillStyle='#2a3757';rr(c.x-13,c.y-13,26,26,6);ctx.fill();
@@ -676,7 +677,7 @@ function drawHUD(t){
   ctx.fillStyle='rgba(6,10,20,.92)';ctx.fillRect(0,0,W,HUD);
   ctx.fillStyle='rgba(212,175,55,.8)';ctx.fillRect(0,HUD-2,W,2);
   const L=LEVELS[G.level];
-  text('VELVET SHADOW',22,20,17,'#ffd76a','left','900','Georgia,serif');
+  text('GILDED GHOST',22,20,17,'#ffd76a','left','900','Georgia,serif');
   text(L.name,22,42,13,'#a9c2e8','left','700');
   // objective center
   const p=G.player;
@@ -786,7 +787,7 @@ function bigTitle(str,y,size,color){
 function drawTitle(t){
   drawWorld(t); dimPanel(0.55);
   text('A ONE-NIGHT MUSEUM HEIST',W/2,128,17,'#a9c2e8','center','800');
-  bigTitle('VELVET SHADOW',196,86);
+  bigTitle('GILDED GHOST',196,86);
   text('— THE GILDED HEIST —',W/2,252,24,'#ffe9a3','center','700','Georgia,serif');
   // feature chips
   const chips=['👁 VISION CONES','☾ HIDE IN SHADOW','🪙 COIN DISTRACTIONS','⚡ LASER TRIPWIRES','👑 STEAL THE CROWN'];
@@ -882,9 +883,9 @@ function drawVictory(t){
 }
 function drawShotCaption(){
   if(!G.shotCaption)return;
-  ctx.fillStyle='rgba(5,8,16,.88)';ctx.fillRect(0,H-52,W,52);
+  ctx.fillStyle='rgba(5,8,16,.92)';ctx.fillRect(0,H-58,W,58);
   ctx.fillStyle='rgba(212,175,55,.9)';ctx.fillRect(0,H-52,W,2);
-  text(G.shotCaption,W/2,H-26,19,'#ffe9a3','center','800');
+  text(G.shotCaption,W/2,H-26,26,'#ffe9a3','center','900');
 }
 function render(t){
   ctx.clearRect(0,0,W,H);
@@ -957,9 +958,13 @@ function restartLevel(){
 function stageShot(n){
   G.shotMode=n;seed=987654;
   if(n===1){
-    loadLevel(2,false);G.screen='title';
-    G.player.x=520;G.player.y=470;G.player.face=-0.6;
-    G.shotCaption='';
+    loadLevel(2,false);G.screen='play';
+    const p=G.player;p.x=520;p.y=470;p.face=-0.6;p.sneak=true;
+    G.guards[0].x=512;G.guards[0].y=420;G.guards[0].face=0.5;G.guards[0].suspicion=0.55;G.guards[0].state='stare';
+    G.guards[3].x=760;G.guards[3].y=150;G.guards[3].face=2.6;G.guards[3].suspicion=0.3;
+    G.detection=0.55;G.totalTime=150;G.lootGot=7;
+    G.msg='Hide in shadow. Steal the crown. Vanish.';G.msgT=9;
+    G.shotCaption='☾ HIDE IN SHADOW  ·  👁 DODGE VISION CONES  ·  👑 STEAL THE CROWN';
   }else if(n===2){
     loadLevel(0,false);G.screen='play';
     const p=G.player;p.x=470;p.y=438;p.face=-0.35;p.sneak=true;p.moving=false;
@@ -967,7 +972,7 @@ function stageShot(n){
     G.guards[1].x=1140;G.guards[1].y=330;G.guards[1].face=Math.PI;G.guards[1].suspicion=0.12;
     G.cams[0].suspicion=0.2;G.detection=0.42;G.totalTime=74;G.lootGot=1;
     G.msg='Stay in the shadow…';G.msgT=9;
-    G.shotCaption='Slip through the vision cones — shadow hides you, chandeliers expose you';
+    G.shotCaption='👁 VISION CONES  ·  ☾ SHADOW HIDES YOU  ·  ★ STEAL THE RELIC';
   }else if(n===3){
     loadLevel(2,false);G.screen='play';
     const p=G.player;p.x=640;p.y=398;p.face=-Math.PI/2;p.sneak=true;
@@ -978,13 +983,13 @@ function stageShot(n){
     G.detection=0.82;G.totalTime=203;G.lootGot=3;G.coins=2;
     G.pings.push({x:852,y:540,r:40,max:185,t:0,kind:'coin'});
     G.msg='The crown\u2026 one laser between you and glory';G.msgT=9;
-    G.shotCaption='Cross the breathing tripwires \u2014 steal the crown under four pairs of eyes';
+    G.shotCaption='⚡ LASER TRIPWIRES  ·  👑 STEAL THE CROWN  ·  4 GUARDS + 3 CAMS';
   }else if(n===4){
     loadLevel(2,false);
     G.totalTime=238;G.alarms=0;G.lootGot=11;G.spotted=false;
     G.player.x=1130;G.player.y=180;G.player.hasRelic=true;
     computeStats();G.screen='victory';
-    G.shotCaption='S-rank GHOST: three floors, eleven gems, never seen';
+    G.shotCaption='🏆 S-RANK GHOST — 3 FLOORS · 11 GEMS · NEVER SEEN';
   }
   render(2.35);
 }

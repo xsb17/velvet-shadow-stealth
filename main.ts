@@ -1,4 +1,4 @@
-// Packaging step for VELVET SHADOW: The Gilded Heist.
+// Packaging step for GILDED GHOST: The Gilded Heist.
 //
 // The playable part already lives as static files: game/index.html plus
 // whatever it loads, and four JPEG stills under screenshots/. Nothing here

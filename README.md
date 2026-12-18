@@ -1,13 +1,19 @@
-[![VELVET SHADOW](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
+[![GILDED GHOST](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
 [![Rank](https://make.fun/badge/best-stealth-game-20261216-1200/xsb17/velvet-shadow-stealth/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
 [![Reward](https://make.fun/badge/best-stealth-game-20261216-1200/xsb17/velvet-shadow-stealth/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
 
-# VELVET SHADOW: The Gilded Heist
+# GILDED GHOST: The Gilded Heist
 
+**3 museum floors · 9 guards (2+3+4) · 6 cameras (1+2+3) · laser tripwires ·
+12 optional gems · 6-state guard AI · S–D rank · self-test 22/22.**
+Raycast vision cones you can read at a glance (screenshot 1), shadow zones
+that truly hide you (screenshots 1–2), coin distractions, breathing lasers
+around the crown (screenshot 3), and an S-rank GHOST results screen
+(screenshot 4) — a complete stealth loop in one offline HTML file.
 
 **One night. Three museum floors. One crown. Nobody sees you leave.**
 
-VELVET SHADOW is a complete top-down stealth game in a single self-contained
+GILDED GHOST is a complete top-down stealth game in a single self-contained
 HTML file — no assets, no downloads, no network. Open it and you're already
 inside the museum.
 
@@ -71,7 +77,7 @@ reachability, and 60-second guard patrols — 22/22 checks pass.
 
 ## Screenshots
 
-![Title](screenshots/1-title.jpg)
+![Ace: hide in shadow, dodge cones, steal the crown](screenshots/1-ace.jpg)
 
 ![Marble Gallery](screenshots/2-gallery.jpg)
 
